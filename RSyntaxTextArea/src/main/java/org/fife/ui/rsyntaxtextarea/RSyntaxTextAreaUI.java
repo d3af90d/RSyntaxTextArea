@@ -137,11 +137,10 @@ public class RSyntaxTextAreaUI extends RTextAreaUI {
 	@Override
 	protected InputMap getRTextAreaInputMap() {
 		InputMap map = new InputMapUIResource();
-		InputMap shared = (InputMap)UIManager.get(SHARED_INPUT_MAP_NAME);
-		if (shared==null) {
-			shared = new RSyntaxTextAreaDefaultInputMap();
-			UIManager.put(SHARED_INPUT_MAP_NAME, shared);
-		}
+		// Burp Suite patch: always recreate input map to avoid stale cached maps
+		// after plugin reload (classloader change)
+		InputMap shared = new RSyntaxTextAreaDefaultInputMap();
+		UIManager.put(SHARED_INPUT_MAP_NAME, shared);
 		map.setParent(shared);
 		return map;
 	}
