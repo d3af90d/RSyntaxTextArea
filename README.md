@@ -1,3 +1,51 @@
+# burp-rsyntaxtextarea (patched fork)
+
+> **This is a patched fork of [RSyntaxTextArea](https://github.com/bobbylight/RSyntaxTextArea).**
+> It makes RSyntaxTextArea work correctly when used inside a **Burp Suite** plugin: when a plugin
+> is loaded, unloaded and reloaded, Burp swaps the classloader and the UIManager-cached input
+> maps / keymaps / action maps go stale, so the editor stops accepting keyboard input. This fork
+> always recreates those maps so input keeps working.
+>
+> Published to Maven Central as `io.github.d3af90d:burp-rsyntaxtextarea` (version `<upstream>-burpN`,
+> e.g. `3.6.2-burp1`). The `burp-patch` branch carries the patch on top of an upstream release tag
+> and is rebased onto each new release; `master` mirrors the upstream project unchanged.
+>
+> **Acknowledgements:**
+> - [bobbylight](https://github.com/bobbylight/RSyntaxTextArea) — original author of RSyntaxTextArea.
+> - [federicodotta](https://github.com/federicodotta/RSyntaxTextArea) — original author of the Burp Suite patch.
+> - Maintained here by [d3af90d](https://github.com/d3af90d).
+>
+> RSyntaxTextArea is and remains licensed under the BSD 3-Clause license (unchanged by this fork).
+
+## Using this fork
+
+Available on [Maven Central](https://central.sonatype.com/artifact/io.github.d3af90d/burp-rsyntaxtextarea)
+as `io.github.d3af90d:burp-rsyntaxtextarea`.
+
+Gradle (Kotlin DSL):
+
+```kotlin
+implementation("io.github.d3af90d:burp-rsyntaxtextarea:3.6.3-burp1")
+```
+
+Gradle (Groovy DSL):
+
+```groovy
+implementation 'io.github.d3af90d:burp-rsyntaxtextarea:3.6.3-burp1'
+```
+
+Maven:
+
+```xml
+<dependency>
+    <groupId>io.github.d3af90d</groupId>
+    <artifactId>burp-rsyntaxtextarea</artifactId>
+    <version>3.6.3-burp1</version>
+</dependency>
+```
+
+---
+
 # RSyntaxTextArea
 ![Java Build](https://github.com/bobbylight/RSyntaxTextArea/actions/workflows/gradle.yml/badge.svg)
 ![Java Build](https://github.com/bobbylight/RSyntaxTextArea/actions/workflows/codeql-analysis.yml/badge.svg)
