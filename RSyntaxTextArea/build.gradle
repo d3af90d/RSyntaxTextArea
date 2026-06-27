@@ -9,7 +9,7 @@ allprojects {
 }
 
 base {
-    archivesName = 'rsyntaxtextarea'
+    archivesName = 'burp-rsyntaxtextarea'
 }
 ext.isReleaseVersion = !project.version.endsWith('SNAPSHOT')
 
@@ -53,36 +53,48 @@ publishing {
     publications {
         maven(MavenPublication) {
 
-            groupId = 'com.fifesoft'
-            artifactId = 'rsyntaxtextarea'
+            // Burp fork: publish under our own namespace / artifact name
+            groupId = 'io.github.d3af90d'
+            artifactId = 'burp-rsyntaxtextarea'
             version = version
 
             from components.java
 
             pom {
-                name = 'rsyntaxtextarea'
-                description = 'RSyntaxTextArea is the syntax highlighting text editor for Swing applications. ' +
-                        'Features include syntax highlighting for 40+ languages, code folding, code completion, ' +
-                        'regex find and replace, macros, code templates, undo/redo, line numbering and bracket ' +
-                        'matching.'
-                url = 'https://github.com/bobbylight/rsyntaxtextarea'
+                name = 'burp-rsyntaxtextarea'
+                description = 'A patched build of RSyntaxTextArea that works correctly inside Burp Suite ' +
+                        'plugins: it always recreates the shared input map, keymap and action map so that ' +
+                        'keyboard input keeps working after a plugin is loaded, unloaded and reloaded ' +
+                        '(which swaps the classloader). Based on bobbylight/RSyntaxTextArea; the Burp patch ' +
+                        'is originally by Federico Dotta.'
+                url = 'https://github.com/d3af90d/RSyntaxTextArea'
                 inceptionYear = '2003'
                 packaging = 'jar'
                 licenses {
                     license {
                         name = 'BSD-3-Clause'
-                        url = 'https://github.com/bobbylight/RSyntaxTextArea/tree/master/RSyntaxTextArea/src/main/resources/META-INF/LICENSE'
+                        url = 'https://github.com/d3af90d/RSyntaxTextArea/tree/master/RSyntaxTextArea/src/main/resources/META-INF/LICENSE'
                     }
                 }
                 developers {
                     developer {
                         name = 'Robert Futrell'
+                        roles = ['Original author of RSyntaxTextArea']
+                    }
+                    developer {
+                        name = 'Federico Dotta'
+                        roles = ['Original author of the Burp Suite patch']
+                    }
+                    developer {
+                        id = 'd3af90d'
+                        name = 'Giuseppe Viglianti'
+                        roles = ['Maintainer of this patched fork']
                     }
                 }
                 scm {
-                    url = 'https://github.com/bobbylight/RSyntaxTextArea'
-                    connection = 'scm:git:git://github.com/bobbylight/RSyntaxTextArea'
-                    developerConnection = 'scm:git:git@github.com:bobbylight/RSyntaxTextArea'
+                    url = 'https://github.com/d3af90d/RSyntaxTextArea'
+                    connection = 'scm:git:git://github.com/d3af90d/RSyntaxTextArea'
+                    developerConnection = 'scm:git:git@github.com:d3af90d/RSyntaxTextArea'
                     if (isReleaseVersion) {
                         tag = project.version
                     }
@@ -93,6 +105,9 @@ publishing {
 }
 
 signing {
+    // Burp fork: sign via the local gpg agent (uses signing.gnupg.keyName), same
+    // setup as d3af90d/burp-groovy-engine
+    useGpgCmd()
     // Don't require signing for e.g. ./gradlew install
     required = { gradle.taskGraph.hasTask('publish') && isReleaseVersion }
     sign publishing.publications.maven

@@ -18,7 +18,8 @@ apply plugin: 'io.github.gradle-nexus.publish-plugin'
 // is controlled by javaLanguageVersion
 assert JavaVersion.current().isCompatibleWith(JavaVersion.VERSION_17)
 
-group = 'com.fifesoft'
+// Burp fork: publish under our own Maven Central namespace
+group = 'io.github.d3af90d'
 // NOTE: Local Java 17: /Library/Java/JavaVirtualMachines/jdk-17.0.13+11/Contents/Home
 
 allprojects {
