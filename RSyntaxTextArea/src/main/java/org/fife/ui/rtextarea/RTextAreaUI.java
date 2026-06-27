@@ -192,11 +192,11 @@ public class RTextAreaUI extends BasicTextAreaUI {
 		// Load the keymap we'll be using (it's saved by
 		// JTextComponent.addKeymap).
 		Keymap map = JTextComponent.getKeymap(RTEXTAREA_KEYMAP_NAME);
-		if (map==null) {
-			Keymap parent = JTextComponent.getKeymap(JTextComponent.DEFAULT_KEYMAP);
-			map = JTextComponent.addKeymap(RTEXTAREA_KEYMAP_NAME, parent);
-			map.setDefaultAction(new RTextAreaEditorKit.DefaultKeyTypedAction());
-		}
+		// Burp Suite patch: always recreate keymap to avoid stale cached maps
+		// after plugin reload (classloader change)
+		Keymap parent = JTextComponent.getKeymap(JTextComponent.DEFAULT_KEYMAP);
+		map = JTextComponent.addKeymap(RTEXTAREA_KEYMAP_NAME, parent);
+		map.setDefaultAction(new RTextAreaEditorKit.DefaultKeyTypedAction());
 
 		return map;
 
@@ -289,11 +289,10 @@ public class RTextAreaUI extends BasicTextAreaUI {
 
 		// Get the UIManager-cached action map; if this is the first
 		// RTextArea created, create the action map and cache it.
-		ActionMap map = (ActionMap)UIManager.get(getActionMapName());
-		if (map==null) {
-			map = createRTextAreaActionMap();
-			UIManager.put(getActionMapName(), map);
-		}
+		// Burp Suite patch: always recreate action map to avoid stale cached maps
+		// after plugin reload (classloader change)
+		ActionMap map = createRTextAreaActionMap();
+		UIManager.put(getActionMapName(), map);
 
 		ActionMap componentMap = new ActionMapUIResource();
 		componentMap.put("requestFocus", new FocusAction());
@@ -317,11 +316,10 @@ public class RTextAreaUI extends BasicTextAreaUI {
 	 */
 	protected InputMap getRTextAreaInputMap() {
 		InputMap map = new InputMapUIResource();
-		InputMap shared = (InputMap)UIManager.get(SHARED_INPUT_MAP_NAME);
-		if (shared==null) {
-			shared = new RTADefaultInputMap();
-			UIManager.put(SHARED_INPUT_MAP_NAME, shared);
-		}
+		// Burp Suite patch: always recreate input map to avoid stale cached maps
+		// after plugin reload (classloader change)
+		InputMap shared = new RTADefaultInputMap();
+		UIManager.put(SHARED_INPUT_MAP_NAME, shared);
 		map.setParent(shared);
 		return map;
 	}
